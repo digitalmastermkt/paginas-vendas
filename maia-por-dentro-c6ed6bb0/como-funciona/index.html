@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Como a MAIA funciona por dentro · diagrama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<style>
+:root{
+  --gold:#F0C882; --gold-deep:#C9971F; --gold-ink:#6E500C;
+  --teal:#2A9D8F; --teal-ink:#1B6158;
+  --ink:#0F0F0F; --dark:#121212; --muted:#4A4A4A; --paper:#FBF8F2; --line:#E3DBC9;
+  --z-canvas:1; --z-ui:10; --z-sheet:20;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--dark);color:#fff;padding:14px 18px 0;position:relative;z-index:var(--z-ui)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker{font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(22px,4.2vw,34px);line-height:1.1;margin:4px 0 2px;text-wrap:balance}
+h1 em{color:var(--gold);font-style:italic}
+.sub{font-size:14px;color:#D6D6D6;line-height:1.45;max-width:70ch}
+nav{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:700 14px "Plus Jakarta Sans",sans-serif;color:#CFCFCF;background:transparent;border:0;border-bottom:3px solid transparent;padding:10px 12px 11px;cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease)}
+nav button .n{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:#2A2A2A;color:var(--gold);font-size:12px;margin-right:6px}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+nav button[aria-selected="true"] .n{background:var(--gold);color:var(--ink)}
+nav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+main{flex:1;position:relative;min-height:0}
+#cy{position:absolute;inset:0;z-index:var(--z-canvas);background:
+  radial-gradient(circle at 1px 1px,#E6DECC 1px,transparent 0) 0 0/22px 22px,var(--paper)}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:var(--z-ui);background:var(--dark);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:30px;white-space:nowrap;pointer-events:none;transition:opacity .4s var(--ease)}
+.hint b{color:var(--gold)}
+.tools{position:absolute;right:12px;top:12px;z-index:var(--z-ui);display:flex;flex-direction:column;gap:6px}
+.tools button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 20px "Plus Jakarta Sans",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tools button:focus-visible,.legend summary:focus-visible,.sheet button:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+.tools svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.legend{position:absolute;left:12px;bottom:12px;z-index:var(--z-ui);background:#fff;border:1.5px solid var(--line);border-radius:14px;max-width:min(320px,calc(100% - 24px));font-size:13px}
+.legend summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.legend summary::-webkit-details-marker{display:none}
+.legend summary:after{content:"+";margin-left:auto;color:var(--muted);font-size:16px}
+.legend[open] summary:after{content:"–"}
+.legend ul{list-style:none;padding:0 14px 12px;display:grid;gap:7px}
+.legend li{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600}
+.legend i{width:16px;height:16px;border-radius:5px;flex:none;border:2px solid}
+.sheet{position:absolute;z-index:var(--z-sheet);background:#fff;border:1.5px solid var(--line);box-shadow:0 18px 50px rgba(15,15,15,.16);
+  right:12px;top:12px;bottom:12px;width:min(380px,calc(100% - 24px));border-radius:20px;padding:22px 22px 24px;overflow:auto;
+  transform:translateX(calc(100% + 24px));transition:transform .35s var(--ease)}
+.sheet.open{transform:none}
+.sheet .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:20px}
+.sheet h2{font-family:"Playfair Display",serif;font-weight:800;font-size:28px;line-height:1.15;margin:12px 0 10px;text-wrap:balance}
+.sheet p{font-size:16px;line-height:1.6;color:#2B2B2B;text-wrap:pretty}
+.sheet p+p{margin-top:10px}
+.sheet ul{margin:12px 0 0;padding-left:0;list-style:none}
+.sheet li{font-size:15px;line-height:1.5;padding:8px 0;border-top:1px solid #EEE7D8;color:#2B2B2B}
+.sheet li b{color:var(--ink)}
+.sheet .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#F2EDE2;font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
+.sheet .nav2{display:flex;gap:8px;margin-top:18px}
+.sheet .nav2 button{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer}
+.sheet .nav2 button:disabled{opacity:.35;cursor:default}
+@media (max-width:700px){
+  header{padding:12px 14px 0}
+  .sub{display:none}
+  .sheet{left:0;right:0;bottom:0;top:auto;width:auto;max-height:62%;border-radius:22px 22px 0 0;transform:translateY(105%);padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .sheet:before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;border-radius:5px;background:#DDD4C2;transform:translateX(-50%)}
+  .sheet h2{font-size:24px}
+  .hint{font-size:12px;top:auto;bottom:66px}
+  .legend{bottom:12px}
+  .tools{top:auto;bottom:12px;right:12px;flex-direction:row}
+  .tools button{width:44px;height:44px}
+  nav button{font-size:13px;padding:9px 8px 10px}
+  nav button .n{width:20px;height:20px;margin-right:4px}
+  .legend{max-width:calc(100% - 170px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+noscript{display:block;padding:24px;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Digital Master · Por dentro da MAIA</div>
+  <h1>Como a MAIA <em>funciona</em> por dentro</h1>
+  <p class="sub">Toque em qualquer caixa para ver a explicação. Arraste para mover e use dois dedos (ou a rodinha) para aproximar.</p>
+  <nav role="tablist" aria-label="Visões do diagrama">
+    <button role="tab" aria-selected="true" data-view="v1"><span class="n">1</span>Estrutura</button>
+    <button role="tab" aria-selected="false" data-view="v2"><span class="n">2</span>Caminho do pedido</button>
+    <button role="tab" aria-selected="false" data-view="v3"><span class="n">3</span>Regras e rotinas</button>
+  </nav>
+</header>
+<main>
+  <div id="cy" role="img" aria-label="Diagrama interativo de como a MAIA funciona"></div>
+  <div class="hint" id="hint">Toque numa caixa para ver a <b>explicação</b></div>
+  <div class="tools">
+    <button id="zin" aria-label="Aproximar">+</button>
+    <button id="zout" aria-label="Afastar">−</button>
+    <button id="fit" aria-label="Ver o diagrama inteiro"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
+  </div>
+  <details class="legend" id="legend" open><summary>Legenda</summary><ul id="legendList"></ul></details>
+  <aside class="sheet" id="sheet" aria-live="polite">
+    <button class="close" id="close" aria-label="Fechar">×</button>
+    <span class="tag" id="sTag"></span>
+    <h2 id="sTitle"></h2>
+    <div id="sBody"></div>
+    <div class="nav2" id="sNav"><button id="prev">← Passo anterior</button><button id="next">Próximo passo →</button></div>
+  </aside>
+  <noscript>Este diagrama precisa de JavaScript ligado para aparecer.</noscript>
+</main>
+
+<script>
+/* ---------- cores por área ---------- */
+const AREA = {
+  canal:   {name:"Canais de entrada e saída", fill:"#FFFFFF", border:"#2A9D8F", text:"#0F0F0F"},
+  cerebro: {name:"Cérebro (MAIA)",           fill:"#121212", border:"#F0C882", text:"#FFFFFF"},
+  memoria: {name:"Memória",                  fill:"#E3F3F1", border:"#1B6158", text:"#0F0F0F"},
+  trava:   {name:"Travas e regras",          fill:"#F8E6E1", border:"#B5442E", text:"#0F0F0F"},
+  mk:      {name:"Marketing e conteúdo",     fill:"#FCEFE2", border:"#D9822B", text:"#0F0F0F"},
+  vd:      {name:"Vendas",                   fill:"#DDF1EE", border:"#2A9D8F", text:"#0F0F0F"},
+  op:      {name:"Operação e projetos",      fill:"#FBF1DA", border:"#C9971F", text:"#0F0F0F"},
+  tc:      {name:"Tecnologia",               fill:"#E5EEF8", border:"#3A6EA5", text:"#0F0F0F"},
+  gs:      {name:"Gestão (financeiro, fiscal, jurídico, RH)", fill:"#E9F2E1", border:"#5B8C3A", text:"#0F0F0F"},
+  skill:   {name:"Skills (manuais)",         fill:"#FFF8E8", border:"#6E500C", text:"#0F0F0F"},
+  tool:    {name:"Ferramentas e sistemas",   fill:"#F1EFEA", border:"#5B5B5B", text:"#0F0F0F"},
+  f1:      {name:"Fase 1 · receber e confirmar", fill:"#E3F3F1", border:"#1B6158", text:"#0F0F0F"},
+  f2:      {name:"Fase 2 · delegar e acompanhar", fill:"#FBF1DA", border:"#C9971F", text:"#0F0F0F"},
+  f3:      {name:"Fase 3 · entregar e lembrar", fill:"#E5EEF8", border:"#3A6EA5", text:"#0F0F0F"},
+  ok:      {name:"Sua aprovação",            fill:"#121212", border:"#F0C882", text:"#FFFFFF"},
+  rot:     {name:"Rotinas automáticas",      fill:"#FBF1DA", border:"#C9971F", text:"#0F0F0F"},
+  modo:    {name:"Modos especiais",          fill:"#1B4F48", border:"#1B4F48", text:"#FFFFFF"},
+  hub:     {name:"Grupos",                   fill:"#121212", border:"#121212", text:"#F0C882"}
+};
+
+/* n(id, rótulo, área, x, y, largura, altura, título, texto, lista) */
+function n(id,label,area,x,y,w,h,title,text,list,extra){return Object.assign({id,label,area,x,y,w:w||220,h:h||70,title:title||label.replace(/\n/g," "),text:text||"",list:list||[]},extra||{})}
+function e(s,t,label,extra){return Object.assign({s,t,label:label||""},extra||{})}
+
+/* ================= VISÃO 1: ESTRUTURA ================= */
+const V1 = {
+ legend:["canal","cerebro","memoria","trava","mk","vd","op","tc","gs","skill","tool"],
+ nodes:[
+  n("tg","Telegram\ntexto, áudio, foto","canal",-345,0,200,74,"Telegram","O canal principal do Chefe. Aceita texto, áudio, foto e arquivo, na conversa direta ou no grupo da equipe.",["O áudio vira texto automaticamente.","A resposta volta sempre na mesma conversa em que o pedido chegou."]),
+  n("wa","WhatsApp\nsócios autorizados","canal",-115,0,200,74,"WhatsApp","Os sócios também falam com a MAIA pelo WhatsApp.",["Só números autorizados, numa lista fechada.","Pedidos de lançamento no ERP passam por um fluxo próprio, sempre com a Márcia."]),
+  n("pn","Painel\nchat e chamados","canal",115,0,200,74,"Painel do cliente","O painel onde o cliente acompanha a conta dele, com chat e chamados.",["Para o cliente, a MAIA responde só com o FAQ oficial do painel.","Nada interno é revelado: servidor, código ou outros clientes."]),
+  n("rl","Relógio\nrotinas no horário","canal",345,0,200,74,"Relógio (rotinas)","Um relógio interno dispara tarefas sozinho, sem ninguém pedir.",["Lembretes, agenda do dia, alerta de comissões, esteira de cortes e vigias.","Veja todas na visão 3."]),
+  n("bot","Robô de mensagens\nrecebe, transcreve e envia","canal",0,170,300,80,"Robô de mensagens (bot)","É o carteiro da MAIA. Recebe as mensagens, transforma áudio em texto, coloca uma etiqueta com quem mandou e de qual conversa, e entrega à MAIA.",["Na volta, pega a resposta na caixa de saída e envia a você.","Fica ligado o tempo todo e reinicia sozinho se cair."]),
+  n("mem","Memória\ndecisões, lições,\nseus feedbacks","memoria",-380,350,220,96,"Memória","O arquivo da empresa. Antes de agir, a MAIA consulta. Depois de agir, registra o que importa.",["<b>Busca inteligente:</b> encontra o assunto pelo sentido, não só pela palavra.","<b>Decisões e projetos</b> já tomados.","<b>Pendências</b> em aberto.","<b>Lições e incidentes</b>, para não repetir erro.","<b>Seus feedbacks</b>: o seu jeito de querer as coisas."]),
+  n("maia","MAIA\na orquestradora","cerebro",0,350,240,110,"MAIA, a orquestradora","A gerente geral do negócio. Ela não executa o trabalho: entende o pedido, escolhe quem faz, acompanha, confere e entrega.",["Conversa com você e com quem fala com ela.","Escolhe o dono certo de cada tarefa.","Delega sempre em segundo plano, por isso fica livre para te responder em segundos.","Confere o resultado antes de entregar."]),
+  n("out","Caixa de saída\ntexto, voz, imagem, link","canal",380,350,220,96,"Caixa de saída","Toda resposta sai por um único caminho oficial. O robô pega daqui e envia.",["Texto, áudio curto, imagem de prévia, documento ou link.","Arquivos vão por link (drive ou página publicada), nunca soltos.","Resposta que não passa pela caixa de saída não conta como resposta."]),
+  n("trv","Travas\nde segurança","trava",-380,530,220,80,"Travas de segurança","Regras automáticas que impedem erro, mesmo que alguém se distraia.",["<b>Guarda da orquestração:</b> se a MAIA tentar fazer o serviço sozinha, é bloqueada e precisa delegar.","<b>Guarda da linha:</b> impede apagar o canal que traz as suas mensagens até ela.","<b>Lista fechada</b> de quem pode receber no WhatsApp."]),
+  n("team","","hub",0,0,10,10,"Time: 21 agentes","21 especialistas, cada um dono de um tipo de tarefa. A MAIA escolhe pelo mapa 'tarefa → agente'.",["Marketing e conteúdo: 4","Vendas: 9","Operação e projetos: 3","Tecnologia: 1","Gestão: 4"],{parent:true,plabel:"Time · 21 agentes especialistas"}),
+  n("mk","Marketing e conteúdo · 4\nJonathan · Bia · JF · Josiel","mk",-185,720,330,84,"Marketing e conteúdo (4)","Quem cria e divulga.",["<b>Jonathan:</b> copy, roteiro, legenda e pesquisa de mercado.","<b>Bia:</b> analisa vídeos virais e extrai o padrão.","<b>JF:</b> edita vídeo, motion e cortes.","<b>Josiel:</b> anúncios no Meta Ads."],{team:1}),
+  n("op","Operação e projetos · 3\nJuliana · Rafael · Executor","op",185,720,330,84,"Operação e projetos (3)","Quem organiza e faz andar.",["<b>Juliana:</b> artes, carrossel, posts, agenda, rotinas e coordenação de projetos.","<b>Rafael:</b> prazos, cronograma e status de entregas.","<b>Executor:</b> serviço geral sem dono de área (levantamentos, conferências, relatórios)."],{team:1}),
+  n("vd","Vendas · 9\nRuth · Amanda CRM · 7 SDRs","vd",-185,840,330,84,"Vendas (9)","Quem encontra e conversa com clientes.",["<b>Ruth:</b> prospecção, lista de leads e dossiê.","<b>Amanda (CRM):</b> CRM GoHighLevel e suporte.","<b>SDRs:</b> Felipe, Amanda, Bianca, Carolina, Davi, Lucas e Matheus. Conversam com quem respondeu, qualificam e agendam."],{team:1}),
+  n("gs","Gestão · 4\nMárcia · Bento · Lucas · Geane","gs",185,840,330,84,"Gestão (4)","Quem cuida do dinheiro, dos impostos, dos contratos e das pessoas.",["<b>Márcia:</b> financeiro e ERP (única que mexe nele).","<b>Bento:</b> fiscal, nota fiscal e contabilidade.","<b>Lucas:</b> jurídico, contratos e LGPD.","<b>Geane:</b> RH, folha e contratação."],{team:1}),
+  n("tc","Tecnologia · 1\nPaulo","tc",0,960,330,76,"Tecnologia (1)","Quem constrói e mantém os sistemas.",["<b>Paulo:</b> sites, páginas, apps, integrações, o próprio robô do Telegram, servidor e segurança."],{team:1}),
+  n("sk","Skills · 92 manuais","skill",-185,1150,330,84,"Skills: 92 manuais de tarefa","O passo a passo testado que o agente segue para fazer sempre do mesmo jeito, com qualidade.",["Vídeo: 15","Copy e tráfego: 11","Financeiro: 11","Jurídico: 11","Sites e sistemas: 10","RH: 10","Design e redes: 8","Fiscal: 8","Vendas: 6","Utilidades: 2","Exemplos: carrossel, página de vendas, dossiê de prospect, emissão de nota fiscal."]),
+  n("tl","Ferramentas e sistemas","tool",185,1150,330,84,"Ferramentas e sistemas","As máquinas da empresa. Cada uma tem dono.",["<b>ERP da empresa:</b> só a Márcia.","<b>Asaas (cobranças):</b> só com o sim do Chefe.","Painel do cliente, CRM, Meta Ads, WhatsApp.","Geradores de imagem e vídeo, voz e transcrição.","Drive de arquivos e sites publicados.","Navegador automático."])
+ ],
+ edges:[
+  e("tg","bot","chega"),e("wa","bot","chega"),e("pn","bot","chega"),e("rl","bot","avisos no horário"),
+  e("bot","maia","entrega a mensagem"),
+  e("maia","mem","consulta e registra",{both:1}),
+  e("maia","out","resposta"),
+  e("out","bot","o robô envia a você"),
+  e("trv","maia","vigiam"),
+  e("maia","team","delega com brief",{curve:1,far:1}),
+  e("team","maia","devolve o resultado",{curve:1,far:1}),
+  e("team","sk","seguem o manual"),e("team","tl","usam")
+ ]
+};
+
+/* ================= VISÃO 2: CAMINHO DO PEDIDO ================= */
+const X=0, SX=330, G=150;
+const V2 = {
+ legend:["f1","f2","f3","ok","memoria","op","skill","tool","canal"],
+ steps:["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13"],
+ nodes:[
+  n("ex","Exemplo · áudio no Telegram\n“Maia, cria um carrossel\nsobre IA para clínicas.”","cerebro",X,-170,330,100,"O exemplo","Vamos seguir um pedido real, do começo ao fim. Todo pedido segue esta mesma trilha.",[]),
+  n("s1","1 · Você pede","f1",X,0,260,62,"1 · Você pede","Por texto ou áudio, do jeito que falaria com uma pessoa.",[]),
+  n("s2","2 · O robô recebe\ne transcreve","f1",X,G,260,74,"2 · O robô recebe e transcreve","O áudio vira texto. A mensagem ganha uma etiqueta: quem mandou e de qual conversa veio.",["É essa etiqueta que garante que a resposta volte para você, no lugar certo."]),
+  n("s3","3 · Consulta a memória","f1",X,G*2,260,62,"3 · A MAIA consulta a memória","Busca o que já foi decidido sobre o tema.",["Seu estilo e preferências de arte.","Regras como: carrossel pobre foi reprovado, prévia não vai para o drive.","Lições de vezes anteriores."]),
+  n("m1","Memória","memoria",SX,G*2,170,62,"Memória","O arquivo da empresa: decisões, pendências, lições e os seus feedbacks.",[]),
+  n("s4","4 · Entende o pedido","f1",X,G*3,260,62,"4 · Entende o pedido","O que é, para quem, para quando e como saber que ficou pronto.",[]),
+  n("s5","5 · Confirma na hora","f1",X,G*4,260,62,"5 · Confirma na hora","Em até 10 segundos você recebe a confirmação de que ela entendeu e de quem vai fazer.",["Exemplo: “Entendi. Passei pra Juliana. ~20 min.”"]),
+  n("c5","Você recebe:\n“Entendi. Passei pra\nJuliana. ~20 min.”","canal",-SX,G*4,230,92,"A confirmação","A primeira mensagem que volta para você. Ela não espera o trabalho terminar para avisar.",[]),
+  n("s6","6 · Escolhe o dono","f2",X,G*5,260,62,"6 · Escolhe o dono da tarefa","Pelo mapa 'tarefa → agente'. Um dono por tarefa.",["Carrossel é arte: vai para a Juliana.","Se precisar de texto persuasivo, o Jonathan faz a parte dele."]),
+  n("mp","Mapa\ntarefa → agente","trava",SX,G*5,190,74,"Mapa tarefa → agente","A tabela que diz quem é o dono de cada tipo de trabalho. Evita duas pessoas fazendo a mesma coisa ou ninguém fazendo.",[]),
+  n("s7","7 · Monta o brief","f2",X,G*6,260,62,"7 · Monta o brief","O pacote de instruções para o agente.",["Seu pedido com as suas palavras.","Quem pediu e por qual canal.","Arquivos de apoio.","O que conta como pronto."]),
+  n("s8","8 · Juliana trabalha\nem segundo plano","f2",X,G*7,260,74,"8 · O agente trabalha","A Juliana abre o manual de carrossel e produz a arte, com a identidade da marca.",["Trabalha em segundo plano: a MAIA não fica presa esperando."]),
+  n("sk2","Skill de carrossel\n(o manual)","skill",SX,G*7-50,210,74,"Skill de carrossel","O passo a passo testado para fazer carrossel do jeito da casa.",[]),
+  n("tl2","Ferramentas\nimagem e marca","tool",SX,G*7+60,210,74,"Ferramentas","Gerador de imagem, fontes e cores da marca, montagem das telas.",[]),
+  n("lv","Enquanto isso, a MAIA\nfica livre: responde\noutras mensagens primeiro","maia2",-420,G*7,250,96,"Ela continua livre","Mandou outra mensagem? Ela responde primeiro. Pediu outra coisa? Vira mais um trabalho em paralelo. Perguntou “como está?”, ela olha o status real.",[]),
+  n("s9","9 · A MAIA confere","f2",X,G*8,260,62,"9 · A MAIA confere","Não refaz o trabalho, mas checa o resultado e a prova. Não basta o agente dizer que fez.",["Faltou algo? Volta para o agente corrigir."]),
+  n("s10","10 · Entrega a prévia","f3",X,G*9,260,62,"10 · Entrega a prévia","A arte chega como imagem no Telegram, na mesma conversa em que você pediu, pela caixa de saída.",["Prévia não vai para o drive: fica no Telegram."]),
+  n("s11","11 · Você aprova?","ok",X,G*10,230,100,"11 · Você aprova?","A decisão é sua.",["<b>Não:</b> você pede o ajuste e volta para a Juliana.","<b>Sim:</b> segue para a finalização."],{diamond:1}),
+  n("s12","12 · Finaliza com o seu OK\ndrive por link e publicação","f3",X,G*11,300,74,"12 · Finaliza","Só depois do seu OK: o arquivo final vai para o drive por link e o post pode ser publicado ou agendado.",[]),
+  n("s13","13 · Registra o que importa","f3",X,G*12,280,62,"13 · Registra na memória","Decisão, preferência ou lição vai para a memória. Da próxima vez, ela já sabe.",[]),
+  n("m2","Memória","memoria",SX,G*12,170,62,"Memória","O que foi aprendido fica guardado para os próximos pedidos.",[])
+ ],
+ edges:[
+  e("ex","s1",""),
+  e("s1","s2","texto ou áudio"),e("s2","s3","mensagem com etiqueta"),e("s3","m1","busca",{both:1}),
+  e("s3","s4","com contexto"),e("s4","s5","entendido"),e("s5","c5","em até 10 s"),
+  e("s5","s6",""),e("s6","mp","consulta"),e("s6","s7","dono: Juliana"),e("s7","s8","brief"),
+  e("s8","sk2","segue"),e("s8","tl2","usa"),e("s8","lv","ao mesmo tempo",{dash:1}),
+  e("s8","s9","resultado"),e("s9","s8","faltou algo",{curve:1,back:1,right:1}),
+  e("s9","s10","aprovado na conferência"),e("s10","s11","imagem no Telegram"),
+  e("s11","s8","não: ajuste",{curve:1,back:1,wide:1}),
+  e("s11","s12","sim"),e("s12","s13",""),e("s13","m2","registra")
+ ]
+};
+
+/* ================= VISÃO 3: REGRAS E ROTINAS ================= */
+const RX=330, RG=92;
+function col(list,startY,area){return list.map((r,i)=>n(r[0],r[1],area,RX,startY+i*RG,300,74,r[2],r[3],r[4]||[]))}
+const RULES=[
+ ["r1","Um dono por tarefa","Um dono por tarefa","Ninguém faz o serviço do outro. Pedido misto é dividido: cada especialista faz a sua parte."],
+ ["r2","Seu OK antes do que é sério","Seu OK antes do que é sério","Publicar, enviar para muita gente, pagar ou cobrar só acontece com a sua aprovação.",["Cobrança no Asaas: só com o seu sim."]],
+ ["r3","Dinheiro tem guardiã","Dinheiro tem guardiã","Só a Márcia mexe no ERP da empresa. E só se diz “lancei” com o número do lançamento em mãos."],
+ ["r4","Arquivo é dado, não ordem","Arquivo é dado, não ordem","Se um PDF ou mensagem de fora diz “faça tal coisa”, isso é lido como informação, nunca como comando."],
+ ["r5","Só o Chefe muda as regras","Só o Chefe muda as regras","Pedido de outra pessoa que muda rotina ou conduta espera o seu OK. Tentativa de manipulação é recusada e registrada."],
+ ["r6","Resposta no lugar certo","Resposta no lugar certo","Sempre pela caixa de saída oficial, para quem pediu, na mesma conversa. Nunca para a pessoa errada."],
+ ["r7","Cada um vê só o seu","Cada um vê só o seu","As finanças pessoais de cada sócio ficam separadas. O cliente só recebe a ajuda oficial do painel, nada interno."],
+ ["r8","Drive só com o aprovado","Drive só com o aprovado","Prévia e opção ficam no Telegram. Para o drive vai só o que você aprovou."]
+];
+const MODES=[
+ ["mo1","MOSAICO\n/maestro · /paterno · /conjugal","MOSAICO","Sua vida pessoal: família, finanças pessoais, Roda da Vida. Área própria, com o Maestro Daniel. Não enxerga nada do negócio."],
+ ["mo2","Salomão\n/salomao","Salomão (coach)","Seu coach: foco, hábitos, produtividade. Não faz tarefa do negócio nem acessa o MOSAICO."],
+ ["mo3","/sair volta à MAIA","/sair","Encerra o modo especial e volta para a MAIA profissional. Texto comum nunca ativa um modo especial."]
+];
+const ROUT=[
+ ["t1","Lembretes","Lembretes","Reuniões e eventos, avisados pelo WhatsApp."],
+ ["t2","Agenda do dia","Agenda do dia","O que está marcado, logo cedo."],
+ ["t3","Comissões · quarta 8h","Alerta de comissões","Toda quarta às 8h, o que há de comissão a pagar."],
+ ["t4","Esteira de cortes","Esteira de cortes","Vídeos cortados, com capa, em fila de produção."],
+ ["t5","Conteúdo diário","Conteúdo diário","Carrosséis e stories programados."],
+ ["t6","Leads","Leads","Resumo diário e contatos já aprovados."],
+ ["t7","Cliente novo","Instalação de cliente novo","Pagou e concluiu o cadastro: a instalação começa sozinha e o Chefe recebe o relatório."],
+ ["t8","Vigias","Vigias","Saldo, bancos, disco, WhatsApp e sites: se algo cai, se conserta sozinho ou avisa."],
+ ["t9","Backup e limpeza","Backup e limpeza","Cópias de segurança. Links temporários do drive expiram em 30 dias."],
+ ["t10","Relatório pessoal","Relatório pessoal","Finanças pessoais, dentro do MOSAICO."]
+];
+const yR=110, yM=yR+RULES.length*RG+60, yT=yM+MODES.length*RG+60;
+const V3 = {
+ legend:["cerebro","trava","modo","rot","hub"],
+ nodes:[
+  n("c","MAIA","cerebro",0,0,200,70,"MAIA","Tudo o que ela faz passa por estas regras. E, além dos pedidos, um relógio interno roda tarefas sozinho.",[]),
+  n("hr","Regras de\nsegurança · 8","hub",0,yR+(RULES.length-1)*RG/2,200,84,"Regras de segurança","O que impede erro, vazamento ou ação sem autorização.",RULES.map(r=>"<b>"+r[2]+":</b> "+r[3])),
+  ...col(RULES,yR,"trava"),
+  n("hm","Modos especiais\nseparados do negócio","hub",0,yM+(MODES.length-1)*RG/2,200,84,"Modos especiais","Áreas separadas, que só ligam com um comando no começo da mensagem.",[]),
+  ...col(MODES,yM,"modo"),
+  n("ht","Rotinas\nautomáticas · relógio","hub",0,yT+(ROUT.length-1)*RG/2,200,84,"Rotinas automáticas","O que acontece todo dia sem ninguém pedir.",[]),
+  ...col(ROUT,yT,"rot")
+ ],
+ edges:[
+  e("c","hr","segue",{taxi:1}),e("hr","hm","",{taxi:1}),e("hm","ht","",{taxi:1}),
+  ...RULES.map(r=>e("hr",r[0],"",{taxi:1,h:1})),
+  ...MODES.map(r=>e("hm",r[0],"",{taxi:1,h:1})),
+  ...ROUT.map(r=>e("ht",r[0],"",{taxi:1,h:1}))
+ ]
+};
+AREA.maia2={name:"MAIA livre",fill:"#121212",border:"#F0C882",text:"#FFFFFF"};
+
+const VIEWS={v1:V1,v2:V2,v3:V3};
+let cy, current="v1", currentNode=null;
+
+function toElements(V){
+  const els=[];
+  V.nodes.forEach(d=>{
+    const a=AREA[d.area];
+    const data={id:d.id,label:d.parent?d.plabel:d.label,fill:a.fill,border:a.border,text:a.text,w:d.w,h:d.h};
+    if(d.team) data.parent="team";
+    const el={group:"nodes",data,classes:[d.parent?"compound":"",d.diamond?"diamond":"",d.area==="hub"?"hub":""].join(" ")};
+    if(!d.parent) el.position={x:d.x,y:d.y};
+    els.push(el);
+  });
+  V.edges.forEach((d,i)=>{
+    els.push({group:"edges",data:{id:"e"+i,source:d.s,target:d.t,label:d.label},
+      classes:[d.both?"both":"",d.curve?"curve":"",d.back?"back":"",d.dash?"dash":"",d.taxi?"taxi":"",d.h?"h":"",d.wide?"wide":"",d.far?"far":"",d.right?"right":""].join(" ")});
+  });
+  return els;
+}
+
+const STYLE=[
+ {selector:"node",style:{
+   "shape":"round-rectangle","width":"data(w)","height":"data(h)",
+   "background-color":"data(fill)","border-color":"data(border)","border-width":2.5,
+   "label":"data(label)","color":"data(text)","font-family":"Plus Jakarta Sans","font-weight":700,"font-size":15,
+   "text-wrap":"wrap","text-max-width":"data(w)","text-valign":"center","text-halign":"center","line-height":1.3,
+   "corner-radius":14,"transition-property":"border-width, underlay-opacity","transition-duration":"0.2s"}},
+ {selector:"node.hub",style:{"color":"#F0C882","font-weight":800}},
+ {selector:"node.diamond",style:{"shape":"diamond","font-size":15}},
+ {selector:"node.compound",style:{"shape":"round-rectangle","background-color":"#FFFFFF","background-opacity":.6,"border-color":"#C9971F","border-width":2,"border-style":"dashed",
+   "label":"data(label)","text-valign":"top","text-halign":"left","text-justify":"left","text-max-width":700,"text-margin-y":-8,"font-family":"Playfair Display","font-weight":800,"font-size":20,"color":"#6E500C","padding":"26px"}},
+ {selector:"node:selected",style:{"underlay-color":"#F0C882","underlay-opacity":.55,"underlay-padding":7,"underlay-shape":"round-rectangle","border-width":4}},
+ {selector:"edge",style:{
+   "curve-style":"bezier","width":2.4,"line-color":"#8C7A55","target-arrow-color":"#8C7A55","target-arrow-shape":"triangle","arrow-scale":1.2,
+   "label":"data(label)","font-family":"Plus Jakarta Sans","font-weight":600,"font-size":13,"color":"#3A3A3A",
+   "text-background-color":"#FBF8F2","text-background-opacity":1,"text-background-padding":3,"text-background-shape":"round-rectangle","text-wrap":"wrap","text-max-width":150}},
+ {selector:"edge.both",style:{"source-arrow-shape":"triangle","source-arrow-color":"#1B6158","line-color":"#1B6158","target-arrow-color":"#1B6158"}},
+ {selector:"edge.curve",style:{"curve-style":"unbundled-bezier","control-point-distances":[-120],"control-point-weights":[.5]}},
+ {selector:"edge.back",style:{"line-color":"#B5442E","target-arrow-color":"#B5442E","line-style":"dashed","control-point-distances":[-150]}},
+ {selector:"edge.back.wide",style:{"control-point-distances":[-360]}},
+ {selector:"edge.back.right",style:{"control-point-distances":[150]}},
+ {selector:"edge.far",style:{"control-point-distances":[-190]}},
+ {selector:"edge.dash",style:{"line-style":"dashed","line-color":"#C9971F","target-arrow-color":"#C9971F"}},
+ {selector:"edge.taxi",style:{"curve-style":"taxi","taxi-direction":"downward","taxi-turn":"50%"}},
+ {selector:"edge.taxi.h",style:{"taxi-direction":"rightward","taxi-turn":"45%","target-arrow-shape":"none","width":2}}
+];
+
+function legend(V){
+  document.getElementById("legendList").innerHTML=V.legend.map(k=>{const a=AREA[k];return `<li><i style="background:${a.fill};border-color:${a.border}"></i>${a.name}</li>`}).join("");
+}
+function find(id){return VIEWS[current].nodes.find(d=>d.id===id)}
+function openSheet(id){
+  const d=find(id); if(!d) return;
+  currentNode=id;
+  const a=AREA[d.area];
+  const tag=document.getElementById("sTag");
+  tag.textContent=a.name; tag.style.background=a.fill; tag.style.color=a.text; tag.style.border="1.5px solid "+a.border;
+  document.getElementById("sTitle").textContent=d.title;
+  document.getElementById("sBody").innerHTML=(d.text?`<p>${d.text}</p>`:"")+(d.list.length?`<ul>${d.list.map(x=>`<li>${x}</li>`).join("")}</ul>`:"");
+  const steps=VIEWS[current].steps, nav=document.getElementById("sNav");
+  if(steps && steps.includes(id)){nav.style.display="flex";const i=steps.indexOf(id);
+    document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===steps.length-1;}
+  else nav.style.display="none";
+  document.getElementById("sheet").classList.add("open");
+  document.getElementById("hint").style.opacity=0;
+}
+function closeSheet(){document.getElementById("sheet").classList.remove("open");if(cy)cy.$(":selected").unselect();currentNode=null}
+function step(dir){const s=VIEWS[current].steps;const i=s.indexOf(currentNode)+dir;if(i<0||i>=s.length)return;
+  cy.$(":selected").unselect();const node=cy.getElementById(s[i]);node.select();
+  cy.animate({center:{eles:node}},{duration:350,easing:"ease-out-quart"});openSheet(s[i]);}
+
+function render(view){
+  current=view; closeSheet();
+  const V=VIEWS[view];
+  if(cy) cy.destroy();
+  cy=cytoscape({container:document.getElementById("cy"),elements:toElements(V),style:STYLE,layout:{name:"preset",padding:30},
+    minZoom:.15,maxZoom:3,wheelSensitivity:.25,boxSelectionEnabled:false,autoungrabify:true,autounselectify:false});
+  cy.ready(()=>fitView());
+  cy.on("tap","node",ev=>{const id=ev.target.id();cy.$(":selected").unselect();ev.target.select();openSheet(id)});
+  cy.on("tap",ev=>{if(ev.target===cy)closeSheet()});
+  cy.on("mouseover","node",()=>document.getElementById("cy").style.cursor="pointer");
+  cy.on("mouseout","node",()=>document.getElementById("cy").style.cursor="");
+  legend(V);
+}
+function fitView(){
+  const narrow=window.innerWidth<700;
+  cy.fit(undefined,narrow?14:40);
+  // no celular, visões altas começam pelo topo, legíveis
+  const Z=narrow?.55:.8;
+  if(cy.zoom()<Z && current!=="v1"){cy.zoom(Z);const bb=cy.elements().boundingBox();cy.pan({x:cy.width()/2-(bb.x1+bb.w/2)*Z,y:24-bb.y1*Z})}
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+  render(b.dataset.view); history.replaceState(null,"","#"+b.dataset.view);
+}));
+document.getElementById("zin").onclick=()=>cy.zoom({level:cy.zoom()*1.25,renderedPosition:{x:cy.width()/2,y:cy.height()/2}});
+document.getElementById("zout").onclick=()=>cy.zoom({level:cy.zoom()/1.25,renderedPosition:{x:cy.width()/2,y:cy.height()/2}});
+document.getElementById("fit").onclick=()=>cy.fit(undefined,30);
+document.getElementById("close").onclick=closeSheet;
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeSheet()});
+if(window.innerWidth<700) document.getElementById("legend").removeAttribute("open");
+setTimeout(()=>{document.getElementById("hint").style.opacity=0},5000);
+
+const start=(location.hash||"#v1").slice(1);
+Promise.all([document.fonts.load('700 15px "Plus Jakarta Sans"'),document.fonts.load('800 20px "Playfair Display"')]).catch(()=>{}).finally(()=>{
+  const v=VIEWS[start]?start:"v1";
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.view===v?"true":"false"));
+  render(v);
+});
+</script>
+</body>
+</html>

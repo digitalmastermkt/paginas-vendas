@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MAIA por dentro: como funciona, código e bancos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2A9D8F;--teal-ink:#1B6158;--gold:#F0C882;--gold-deep:#C9971F;--gold-ink:#6E500C;--paper:#FBF8F2;--ink:#0F0F0F;--muted:#4A4A4A;--line:#E3DBC9;--card:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+header{padding:14px 16px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.marca{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-family:"Playfair Display",serif;font-size:22px;line-height:1.15;color:var(--teal-ink)}
+h1 em{font-style:normal;color:#A87A12}
+.sub{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:600 14px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav button[aria-selected="true"]{background:var(--teal-ink);color:#fff}
+nav button:focus-visible{outline:3px solid var(--gold-deep);outline-offset:-3px}
+main{flex:1;position:relative;min-height:0}
+section{position:absolute;inset:0;display:none;flex-direction:column}
+section.ativa{display:flex}
+.barra{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff}
+.chip{flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1.5px solid;display:inline-flex;align-items:center;gap:6px;background:#fff;cursor:pointer;min-height:44px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chip.off{opacity:.35}
+.dica{font-size:12px;color:var(--muted);margin-left:auto}
+.cy{flex:1;min-height:0;background:radial-gradient(circle at 1px 1px,#E9E1CF 1px,transparent 0) 0 0/22px 22px}
+.num{display:flex;gap:8px;padding:8px 16px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.num::-webkit-scrollbar{display:none}
+.num div{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 10px;display:flex;align-items:baseline;gap:6px}
+.num b{font-family:"Playfair Display",serif;font-size:17px;color:var(--teal-ink)}
+.num span{font-size:11px;color:var(--muted)}
+.zoom{position:absolute;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:700 20px sans-serif;color:var(--teal-ink);box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+#folha{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.15);padding:18px 18px 28px;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:20}
+#folha.aberta{transform:none}
+#folha::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 12px}
+#folha h2{font-family:"Playfair Display",serif;font-size:21px;color:var(--teal-ink);margin:0 36px 4px 0}
+#folha .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink);background:#FBF1DC;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+#folha dl{display:grid;gap:10px}
+#folha dt{font-size:12px;font-weight:700;color:var(--teal-ink);text-transform:uppercase;letter-spacing:.04em}
+#folha dd{font-size:15px;line-height:1.5;color:var(--ink)}
+#folha code{font-size:13px;background:#F3EEE3;border-radius:5px;padding:1px 5px;word-break:break-word}
+#fechar{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#F3EEE3;font:700 18px sans-serif;cursor:pointer;color:var(--ink)}
+.rolar{overflow:auto;padding:16px;flex:1}
+.cartao{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,15,15,.05)}
+.cartao h3{font-family:"Playfair Display",serif;font-size:18px;color:var(--teal-ink);margin-bottom:6px}
+.cartao p{font-size:15px;line-height:1.5}
+.cartao p.c{margin-top:8px;color:var(--teal-ink);font-weight:600}
+.cartao .n{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:13px}
+iframe{border:0;flex:1;width:100%;background:var(--paper)}
+.vazio{padding:28px 16px;color:var(--muted);font-size:15px;line-height:1.5}
+a{color:var(--teal-ink)}
+@media (max-width:520px){h1{font-size:19px}.sub{font-size:12px}.dica{display:none}header{padding-top:10px}nav{padding-top:8px}nav button{padding:8px 12px;font-size:13px}}
+.dica{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#folha{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><h1>MAIA <em>por dentro</em></h1><span class="sub">Toque numa peça para ler. Arraste para mover; pinça para zoom.</span></div>
+  <nav role="tablist">
+    <button role="tab" data-aba="como" aria-selected="false">Como funciona</button>
+    <button role="tab" data-aba="codigo" aria-selected="true">Código</button>
+    <button role="tab" data-aba="fluxo" aria-selected="false">Caminho da mensagem</button>
+    <button role="tab" data-aba="bancos" aria-selected="false">Bancos</button>
+    <button role="tab" data-aba="frageis" aria-selected="false">Pontos frágeis</button>
+    <button role="tab" data-aba="completo" aria-selected="false">Mapa completo</button>
+  </nav>
+</header>
+<main>
+  <section id="aba-como"><iframe title="Como a MAIA funciona" data-src="como-funciona/index.html"></iframe></section>
+  <section id="aba-codigo" class="ativa">
+    <div class="num" id="numeros"></div>
+    <div class="barra" id="legenda-codigo"></div>
+    <div class="cy" id="cy-codigo"></div>
+  </section>
+  <section id="aba-fluxo">
+    <div class="barra"><span class="chip" style="border-color:var(--teal)"><i style="background:var(--teal)"></i>Da mensagem do Chefe até a resposta, em 14 passos</span></div>
+    <div class="cy" id="cy-fluxo"></div>
+  </section>
+  <section id="aba-bancos">
+    <div class="barra" id="legenda-bancos"></div>
+    <div class="cy" id="cy-bancos"></div>
+  </section>
+  <section id="aba-frageis"><div class="rolar" id="lista-frageis"></div></section>
+  <section id="aba-completo"><div class="rolar">
+    <div class="cartao"><h3>Mapa completo (Understand-Anything)</h3>
+      <p>Os 195 arquivos reais do código, as funções principais do bot e todas as tabelas, num painel de exploração com busca, camadas e um tour guiado do caminho da mensagem. Melhor no computador.</p>
+      <p class="c"><a href="ua/index.html" target="_blank" rel="noopener">Abrir o mapa completo</a></p></div>
+  </div></section>
+  <div class="zoom" id="zoom"><button aria-label="Aproximar" data-z="1.25">+</button><button aria-label="Afastar" data-z="0.8">&minus;</button><button aria-label="Enquadrar tudo" data-z="fit">&#9635;</button></div>
+</main>
+<aside id="folha" aria-live="polite"><button id="fechar" aria-label="Fechar">&times;</button><div id="folha-conteudo"></div></aside>
+
+<script src="vendor/cytoscape.min.js"></script>
+<script src="vendor/dagre.min.js"></script>
+<script src="vendor/cytoscape-dagre.js"></script>
+<script src="dados.js"></script>
+<script>
+const M = window.MAPA, G = M.grupos;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Number(n).toLocaleString('pt-BR');
+const folha = document.getElementById('folha'), fc = document.getElementById('folha-conteudo');
+function abrir(html){ fc.innerHTML = html; folha.classList.add('aberta'); folha.scrollTop = 0; }
+function fechar(){ folha.classList.remove('aberta'); }
+document.getElementById('fechar').onclick = fechar;
+
+// números
+const n = M.numeros;
+document.getElementById('numeros').innerHTML = [
+  [fmt(n.arquivos), 'arquivos de código'], [fmt(n.linhas), 'linhas'],
+  [Math.round(100*n.py_linhas/n.linhas)+'%', 'em Python ('+n.py_arquivos+' arq.)'], [fmt(n.botpy), 'linhas só no bot.py']
+].map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const fonte = '"Plus Jakarta Sans", sans-serif';
+const estiloBase = [
+  {selector:'node', style:{'label':'data(label)','font-family':fonte,'font-size':13,'font-weight':600,'text-wrap':'wrap','text-max-width':120,'text-valign':'center','text-halign':'center','shape':'round-rectangle','width':150,'height':54,'background-color':'data(cor)','border-width':2,'border-color':'data(borda)','color':'data(texto)'}},
+  {selector:'edge', style:{'width':1.6,'line-color':'#B9AE95','target-arrow-color':'#B9AE95','target-arrow-shape':'triangle','curve-style':'bezier','arrow-scale':.9,'label':'data(label)','font-size':10,'font-family':fonte,'color':'#6E500C','text-background-color':'#FBF8F2','text-background-opacity':1,'text-background-padding':2,'text-rotation':'autorotate'}},
+  {selector:'edge', style:{'text-opacity':0}},
+  {selector:'edge.foco', style:{'text-opacity':1}},
+  {selector:'node:selected', style:{'border-width':4,'border-color':'#C9971F'}},
+  {selector:'.apagado', style:{'opacity':.15}},
+  {selector:'.foco', style:{'line-color':'#C9971F','target-arrow-color':'#C9971F','width':3}},
+];
+const escuro = c => ['#1F7F74','#1B6158','#5E706D','#5B4A8B'].includes(c);
+function destacar(cy, node){
+  cy.elements().removeClass('apagado foco');
+  if(!node) return;
+  const viz = node.closedNeighborhood();
+  cy.elements().not(viz).addClass('apagado');
+  node.connectedEdges().addClass('foco');
+}
+function zoomBotoes(){ return cys[abaAtual]; }
+document.querySelectorAll('#zoom button').forEach(b => b.onclick = () => {
+  const cy = zoomBotoes(); if(!cy) return;
+  if(b.dataset.z === 'fit') cy.fit(undefined, 16);
+  else cy.zoom({level: cy.zoom()*Number(b.dataset.z), renderedPosition:{x:cy.width()/2,y:cy.height()/2}});
+});
+
+
+// layout em faixas: cada grupo vira uma caixa com título, peças em grade
+const ORDEM = ['canal','entrada','cerebro','dados','saida','externo','rotina','guarda'];
+function colunas(){ return Math.max(2, Math.min(4, Math.floor((innerWidth-20)/175))); }
+function posicoesFaixas(itens, chaveGrupo, ordem, larg, alt, gapy){
+  const cols = colunas(), pos = {}; let y = 0;
+  ordem.forEach(g => { const xs = itens.filter(i => chaveGrupo(i)===g); if(!xs.length) return;
+    y += 56; xs.forEach((it,k) => { const c = k%cols, r = Math.floor(k/cols);
+      pos[it.id] = {x: c*larg + (Math.min(cols,xs.length)<cols ? (cols-Math.min(cols,xs.length))*larg/2 : 0), y: y + r*alt}; });
+    y += Math.ceil(xs.length/cols)*alt + gapy; });
+  return pos;
+}
+function enquadrarTopo(cy){ const w = cy.width(); const bb = cy.elements().boundingBox(); const z = Math.min(1.1, (w-24)/bb.w); cy.zoom(z); cy.pan({x:(w-bb.w*z)/2 - bb.x1*z, y:12 - bb.y1*z}); }
+
+// ------------------------------------------------------------------ CÓDIGO
+function montaCodigo(){
+  const ocultos = new Set();
+  const leg = document.getElementById('legenda-codigo');
+  leg.innerHTML = Object.entries(G).map(([k,g]) => `<button class="chip" data-g="${k}" style="border-color:${g.borda}"><i style="background:${g.cor};border:1px solid ${g.borda}"></i>${esc(g.nome)}</button>`).join('') + '<span class="dica">Toque no grupo para mostrar ou esconder</span>';
+  const pos = posicoesFaixas(M.pecas, p=>p.grupo, ORDEM, 172, 74, 40);
+  const els = ORDEM.filter(g=>M.pecas.some(p=>p.grupo===g)).map(g => ({data:{id:'g_'+g,label:G[g].nome,grupo:g,cor:'#FFFFFF',borda:G[g].borda,texto:G[g].borda},classes:'faixa'}))
+    .concat(M.pecas.map(p => ({data:{id:p.id,parent:'g_'+p.grupo,label:p.nome,grupo:p.grupo,cor:G[p.grupo].cor,borda:G[p.grupo].borda,texto:escuro(G[p.grupo].cor)?'#fff':'#0F0F0F'},position:pos[p.id]})))
+    .concat(M.arestas.map((a,i) => ({data:{id:'e'+i,source:a.s,target:a.t,label:a.r}})));
+  const est = estiloBase.concat([
+    {selector:'.faixa',style:{'background-color':'#FFFFFF','background-opacity':.55,'border-width':1.5,'border-style':'dashed','border-color':'data(borda)','label':'data(label)','text-valign':'top','text-halign':'center','font-family':'"Playfair Display", serif','font-size':16,'font-weight':700,'color':'data(texto)','text-margin-y':-4,'padding':'14px','shape':'round-rectangle'}},
+    {selector:'edge',style:{'opacity':.45,'font-size':9}},{selector:'edge.foco',style:{'opacity':1}}]);
+  const cy = cytoscape({container:document.getElementById('cy-codigo'),elements:els,style:est,
+    layout:{name:'preset'},minZoom:.15,maxZoom:3,wheelSensitivity:.3});
+  cy.on('tap','.faixa',e=>{ e.stopPropagation(); });
+  cy.on('tap','node',e => { const p = M.pecas.find(x => x.id===e.target.id()); if(!p) return; destacar(cy,e.target);
+    const arq = p.arquivos.length ? p.arquivos.map(a=>`<code>${esc(a)}</code>`).join(' ') : (p.dentro ? `Dentro do <code>bot/bot.py</code>` : 'Fora do código da Master');
+    const ent = cy.edges(`[target="${p.id}"]`).map(e=>e.source().data('label')), sai = cy.edges(`[source="${p.id}"]`).map(e=>e.target().data('label'));
+    abrir(`<span class="tag">${esc(G[p.grupo].nome)}</span><h2>${esc(p.nome)}</h2><dl>
+      <dt>O que faz</dt><dd>${esc(p.oque)}</dd><dt>Quando entra em ação</dt><dd>${esc(p.quando)}</dd>
+      <dt>Se cair</dt><dd>${esc(p.caiu)}</dd><dt>Onde está no código</dt><dd>${arq}${p.linhas?` (${fmt(p.linhas)} linhas)`:''}</dd>
+      ${ent.length?`<dt>Recebe de</dt><dd>${esc(ent.join(', '))}</dd>`:''}${sai.length?`<dt>Passa para</dt><dd>${esc(sai.join(', '))}</dd>`:''}</dl>`); });
+  cy.on('tap', e => { if(e.target===cy){ destacar(cy,null); fechar(); } });
+  leg.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+    const g=b.dataset.g; ocultos.has(g)?ocultos.delete(g):ocultos.add(g); b.classList.toggle('off');
+    cy.nodes().forEach(nd => nd.style('display', ocultos.has(nd.data('grupo'))?'none':'element')); });
+  cy.fitTopo = () => enquadrarTopo(cy);
+  return cy;
+}
+
+// ------------------------------------------------------------------ FLUXO
+function montaFluxo(){
+  const els = [];
+  M.fluxo.forEach((f,i) => {
+    const p = M.pecas.find(x=>x.id===f.peca), g = G[p.grupo];
+    els.push({data:{id:'f'+f.n,label:f.n+'. '+f.titulo,cor:g.cor,borda:g.borda,texto:escuro(g.cor)?'#fff':'#0F0F0F'}});
+    if(i>0 && f.n!==14) els.push({data:{id:'fe'+i,source:'f'+(f.n-1),target:'f'+f.n,label:''}});
+  });
+  els.push({data:{id:'fe-alerta',source:'f8',target:'f14',label:'se travar'}});
+  const est = estiloBase.concat([{selector:'node',style:{'width':230,'height':50,'text-max-width':210,'font-size':14}},{selector:'#f14',style:{'border-style':'dashed'}},{selector:'#fe-alerta',style:{'line-style':'dashed','curve-style':'unbundled-bezier','control-point-distances':[-160],'control-point-weights':[.5]}}]);
+  const cy = cytoscape({container:document.getElementById('cy-fluxo'),elements:els,style:est,layout:{name:'dagre',rankDir:'TB',rankSep:34},minZoom:.2,maxZoom:3,wheelSensitivity:.3});
+  cy.fitTopo = () => enquadrarTopo(cy);
+  cy.on('tap','node',e => { const f = M.fluxo.find(x=>'f'+x.n===e.target.id()); const p = M.pecas.find(x=>x.id===f.peca); destacar(cy,e.target);
+    abrir(`<span class="tag">Passo ${f.n} de ${M.fluxo.length}</span><h2>${esc(f.titulo)}</h2><dl><dt>O que acontece</dt><dd>${esc(f.texto)}</dd><dt>No código</dt><dd><code>${esc(f.codigo)}</code></dd><dt>Peça</dt><dd>${esc(p.nome)}</dd></dl>`); });
+  cy.on('tap', e => { if(e.target===cy){ destacar(cy,null); fechar(); } });
+  return cy;
+}
+
+// ------------------------------------------------------------------ BANCOS
+const CORB = {db_painel:['#E7F4F2','#1B6158'],db_pg:['#F1EEF7','#5B4A8B'],db_mem:['#FBF1DC','#C9971F'],db_erp:['#EFEFEF','#3E4B49'],db_estado:['#F6F2E8','#8A7A55']};
+const CORA = {'Clientes e acesso':'#2A9D8F','Instalação':'#3FA796','Saúde das MAIAs':'#1B6158','Suporte':'#C9971F','Chat MAIA':'#6E500C','Cobrança':'#5B4A8B','Parceiros':'#7A5FA8','Avisos e auditoria':'#7A8C89'};
+function montaBancos(){
+  document.getElementById('legenda-bancos').innerHTML = M.bancos.map(b=>`<button class="chip" data-b="${b.id}" style="border-color:${CORB[b.id][1]}"><i style="background:${CORB[b.id][0]};border:1px solid ${CORB[b.id][1]}"></i>${esc(b.nome.split(' (')[0])}</button>`).join('')+'<span class="dica">Toque no nome do banco para a ficha completa</span>';
+  const els = M.bancos.map(b=>({data:{id:b.id,label:b.nome,cor:CORB[b.id][0],borda:CORB[b.id][1],texto:'#0F0F0F'},classes:'banco'}))
+   .concat(M.tabelas.map(t=>{ const c = t.area?CORA[t.area]:CORB[t.banco][1]; return {data:{id:t.id,parent:t.banco,label:t.nome,cor:'#fff',borda:c,texto:'#0F0F0F'}}; }))
+   .concat(M.relacoes.map((r,i)=>({data:{id:'r'+i,source:r.s,target:r.t,label:r.r}})));
+  const est = estiloBase.concat([
+    {selector:'node',style:{'width':'label','height':30,'padding':'8px','font-size':12,'shape':'round-rectangle','border-width':2}},
+    {selector:'.banco',style:{'text-valign':'top','text-halign':'center','font-family':'"Playfair Display", serif','font-size':17,'font-weight':700,'color':'data(borda)','background-opacity':1,'border-width':2.5,'padding':'18px','text-margin-y':-6}},
+    {selector:'edge',style:{'font-size':9,'width':1.3}}]);
+  const ordemB = M.bancos.map(b=>b.id);
+  const posB = posicoesFaixas(M.tabelas, t=>t.banco, ordemB, 172, 50, 56);
+  els.forEach(e=>{ if(posB[e.data.id]) e.position = posB[e.data.id]; });
+  const cy = cytoscape({container:document.getElementById('cy-bancos'),elements:els,style:est.concat([{selector:'node[parent]',style:{'width':156,'text-max-width':150,'padding':'0px'}},{selector:'edge',style:{'opacity':.55}},{selector:'edge.foco',style:{'opacity':1}}]),layout:{name:'preset'},minZoom:.1,maxZoom:3,wheelSensitivity:.3});
+  cy.fitTopo = () => enquadrarTopo(cy);
+  const ficha = b => `<span class="tag">${esc(b.tipo)}${b.tabelas_n?` · ${b.tabelas_n} tabelas`:''}</span><h2>${esc(b.nome)}</h2><dl>
+    <dt>O que guarda</dt><dd>${esc(b.guarda)}</dd><dt>Quem escreve</dt><dd>${esc(b.escreve)}</dd><dt>Quem lê</dt><dd>${esc(b.le)}</dd>
+    <dt>Como as tabelas se ligam</dt><dd>${esc(b.ligacao)}</dd><dt>Backup</dt><dd>${esc(b.backup)}</dd><dt>Se cair</dt><dd>${esc(b.caiu)}</dd></dl>`;
+  cy.on('tap','node',e => { const id=e.target.id(); destacar(cy,e.target);
+    const b = M.bancos.find(x=>x.id===id); if(b) return abrir(ficha(b));
+    const t = M.tabelas.find(x=>x.id===id), bb = M.bancos.find(x=>x.id===t.banco);
+    const lig = cy.edges(`[source="${id}"],[target="${id}"]`).map(ed=>`${ed.source().data('label')} → ${ed.target().data('label')} (pelo campo ${ed.data('label')})`);
+    abrir(`<span class="tag">${esc(bb.nome)}${t.area?' · '+esc(t.area):''}</span><h2>${esc(t.nome)}</h2><dl><dt>Para que serve</dt><dd>${esc(t.desc)}</dd>
+      ${lig.length?`<dt>Ligações</dt><dd>${lig.map(esc).join('<br>')}</dd>`:''}<dt>O banco</dt><dd>${esc(bb.guarda)}</dd></dl>`); });
+  cy.on('tap', e => { if(e.target===cy){ destacar(cy,null); fechar(); } });
+  document.querySelectorAll('[data-b]').forEach(bt => bt.onclick = () => { const b=M.bancos.find(x=>x.id===bt.dataset.b); abrir(ficha(b)); cy.animate({fit:{eles:cy.getElementById(b.id),padding:20}},{duration:300}); });
+  return cy;
+}
+
+// ------------------------------------------------------------------ FRÁGEIS
+document.getElementById('lista-frageis').innerHTML = '<p class="vazio" style="padding:0 0 12px">O que encontramos de frágil no código, do mais importante para o menos. Cada item traz a correção mais simples.</p>' +
+  M.frageis.map((f,i)=>`<div class="cartao"><h3><span class="n">${i+1}</span>${esc(f.t)}</h3><p>${esc(f.d)}</p><p class="c">Correção: ${esc(f.c)}</p></div>`).join('');
+
+// ------------------------------------------------------------------ abas
+const cys = {}; let abaAtual = 'codigo';
+const montar = {codigo:montaCodigo, fluxo:montaFluxo, bancos:montaBancos};
+function irPara(aba){
+  abaAtual = aba; fechar();
+  document.querySelectorAll('nav button').forEach(b=>{ b.setAttribute('aria-selected', b.dataset.aba===aba); if(b.dataset.aba===aba) b.scrollIntoView({inline:'center',block:'nearest'}); });
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('ativa', s.id==='aba-'+aba));
+  document.getElementById('zoom').style.display = montar[aba] ? 'flex' : 'none';
+  if(aba==='como'){ const f=document.querySelector('#aba-como iframe'); if(!f.src) f.src=f.dataset.src; }
+  if(montar[aba]){ if(!cys[aba]) cys[aba]=montar[aba](); else { cys[aba].resize(); } setTimeout(()=>cys[aba].fitTopo(),30); }
+  history.replaceState(null,'','#'+aba);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>irPara(b.dataset.aba));
+irPara((location.hash||'#codigo').slice(1) in {como:1,codigo:1,fluxo:1,bancos:1,frageis:1,completo:1} ? (location.hash||'#codigo').slice(1) : 'codigo');
+addEventListener('resize',()=>{ const c=cys[abaAtual]; if(c){c.resize();} });
+</script>
+</body>
+</html>
