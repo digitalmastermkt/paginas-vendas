@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="ua/favicon.svg">
-<title>MAIA por dentro: como funciona, código e bancos</title>
+<title>MAIA por dentro: como funciona, equipe, código e bancos</title>
 <script>
 /* tema antes de pintar, para não piscar */
 (function(){var t=null;try{t=localStorage.getItem('mpd-tema')}catch(e){}
@@ -259,6 +259,58 @@ iframe{border:0;flex:1;width:100%;min-height:0;background:var(--bg);display:bloc
 .f-nav .link-btn{flex:1;justify-content:center}
 .f-nav .link-btn:disabled{opacity:.4;cursor:default}
 
+/* ---------- equipe e skills ---------- */
+.miolo.largo{max-width:900px}
+.eq-nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px;margin:-4px 0 8px;background:var(--bg)}
+.eq-nav::-webkit-scrollbar{display:none}
+.eq-nav button{flex:none}
+.eq-sec{padding-top:18px;margin-bottom:40px;scroll-margin-top:62px}
+.eq-sec .kick{font:700 12px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ouro-txt)}
+.eq-sec>h3{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-top:4px;text-wrap:balance}
+.eq-sec>p,.eq-txt{font-size:15.5px;line-height:1.65;color:var(--tinta-2);margin-top:10px;max-width:66ch;text-wrap:pretty}
+.eq-sec h4{font:700 16px/1.3 var(--f-ui);margin:26px 0 10px}
+.analogia{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px 18px;border-radius:var(--r-3);background:var(--ouro-tint)}
+.analogia svg{width:26px;height:26px;flex:none;stroke:var(--ouro-txt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.analogia p{font-size:15.5px;line-height:1.6;color:var(--tinta)}
+.analogia b{font-weight:600}
+/* ficha anotada (anatomia de um arquivo real) */
+.ficha{margin-top:16px;background:var(--sup);border:1px solid var(--linha);border-radius:var(--r-3);overflow:hidden}
+.ficha-topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--sup-2);border-bottom:1px solid var(--linha)}
+.ficha-topo svg{width:18px;height:18px;flex:none;stroke:var(--tinta-3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ficha-topo .arq{font:600 13.5px var(--f-mono);color:var(--tinta);word-break:break-all}
+.ficha-topo small{margin-left:auto;font:500 12.5px var(--f-ui);color:var(--tinta-3)}
+.faixa-ficha{padding:10px 16px 8px;font:700 12px var(--f-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-3);border-top:1px solid var(--linha);background:var(--bg)}
+.ficha-topo+.faixa-ficha{border-top:0}
+.parte{display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:14px 16px;border-top:1px solid var(--linha)}
+.faixa-ficha+.parte{border-top:0}
+.parte .n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13.5px var(--f-ui);border:2px solid var(--gold-deep);color:var(--tinta);font-variant-numeric:tabular-nums}
+.parte.corpo-p .n{border-color:var(--teal)}
+.parte .rot{font:700 15px/1.3 var(--f-ui);color:var(--tinta);padding-top:4px}
+.parte pre{margin:8px 0 0;font:500 12.5px/1.55 var(--f-mono);color:var(--tinta-2);background:var(--sup-2);border:1px solid var(--linha);border-radius:var(--r-1);padding:9px 11px;white-space:pre-wrap;word-break:break-word}
+.parte pre .k{color:var(--marca-txt);font-weight:700}
+.parte p{font-size:14.5px;line-height:1.6;color:var(--tinta-2);margin-top:8px;max-width:64ch}
+/* comparação e estante */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.caixa{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r-3);padding:16px 18px}
+.caixa h5{display:flex;align-items:center;gap:8px;font:700 16px var(--f-ui);margin-bottom:8px}
+.caixa h5 svg{width:20px;height:20px;flex:none;stroke:var(--marca-txt);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.caixa ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.caixa li{font-size:14.5px;line-height:1.5;color:var(--tinta-2);padding-left:16px;position:relative}
+.caixa li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--linha-forte)}
+.caixa .grande{font:800 34px/1 var(--f-ui);color:var(--tinta);font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.caixa p{font-size:14.5px;line-height:1.55;color:var(--tinta-2)}
+.caixa code{font-size:12px}
+/* quem é quem */
+.item .sk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 12.5px/1.45 var(--f-mono);color:var(--tinta-3);margin-top:5px;word-break:break-word}
+.item .papel{font:500 13px var(--f-ui);color:var(--tinta-3);margin-left:6px}
+.f-skills{display:flex;flex-wrap:wrap;gap:6px}
+/* glossário */
+.glossario{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r-3);overflow:hidden;margin-top:14px}
+.glossario div{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:13px 16px}
+.glossario div+div{border-top:1px solid var(--linha)}
+.glossario dt{font:700 15px/1.4 var(--f-ui);color:var(--tinta)}
+.glossario dd{font-size:14.5px;line-height:1.55;color:var(--tinta-2)}
+
 /* ---------- celular ---------- */
 @media (max-width:719px){
   .topo-linha{padding:10px 14px 10px}
@@ -289,6 +341,14 @@ iframe{border:0;flex:1;width:100%;min-height:0;background:var(--bg);display:bloc
   .aviso .desc-mapa{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .aviso .desc-mapa.aberto{display:block}
   .mais{display:inline-flex}
+  .eq-sec>h3{font-size:21px}
+  .eq-sec>p,.eq-txt{font-size:15px}
+  .duas{grid-template-columns:1fr}
+  .parte{grid-template-columns:30px 1fr;gap:0 10px;padding:13px 14px}
+  .parte .n{width:28px;height:28px;font-size:13px}
+  .glossario div{grid-template-columns:1fr}
+  .analogia{padding:14px 14px}
+  .item .papel{display:block;margin:2px 0 0}
 }
 @media (min-width:900px){
   #veu{display:none}
@@ -315,6 +375,7 @@ iframe{border:0;flex:1;width:100%;min-height:0;background:var(--bg);display:bloc
   </div>
   <nav class="abas" role="tablist" aria-label="Seções do mapa">
     <button class="aba-btn" role="tab" id="tab-como" aria-controls="aba-como" data-aba="como"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><span class="longo">Como funciona</span><span class="curto">Como</span></button>
+    <button class="aba-btn" role="tab" id="tab-equipe" aria-controls="aba-equipe" data-aba="equipe"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.7 4.5 4.4"/></svg><span class="longo">Equipe e Skills</span><span class="curto">Equipe</span></button>
     <button class="aba-btn" role="tab" id="tab-codigo" aria-controls="aba-codigo" data-aba="codigo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="longo">Código</span><span class="curto">Código</span></button>
     <button class="aba-btn" role="tab" id="tab-fluxo" aria-controls="aba-fluxo" data-aba="fluxo"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v4a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3"/></svg><span class="longo">Caminho da mensagem</span><span class="curto">Caminho</span></button>
     <button class="aba-btn" role="tab" id="tab-bancos" aria-controls="aba-bancos" data-aba="bancos"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="longo">Bancos</span><span class="curto">Bancos</span></button>
@@ -327,6 +388,168 @@ iframe{border:0;flex:1;width:100%;min-height:0;background:var(--bg);display:bloc
   <!-- 1. COMO FUNCIONA -->
   <section class="aba" id="aba-como" role="tabpanel" aria-labelledby="tab-como">
     <iframe title="Diagrama: como a MAIA funciona" data-src="como-funciona/index.html"></iframe>
+  </section>
+
+  <!-- 1b. EQUIPE E SKILLS -->
+  <section class="aba" id="aba-equipe" role="tabpanel" aria-labelledby="tab-equipe">
+    <div class="rolar" id="rolar-equipe"><div class="miolo largo">
+      <h2>A equipe e as skills</h2>
+      <p class="lead">A MAIA não trabalha sozinha. Ela é a gerente: entende o pedido e passa para o especialista certo. Cada especialista é um agente, e cada agente segue manuais chamados skills. Esta aba mostra como isso é montado, com os arquivos reais.</p>
+      <div class="fatos" id="eq-numeros" style="margin:-12px 0 8px"></div>
+
+      <nav class="eq-nav" aria-label="Partes desta aba">
+        <button class="filtro" type="button" data-ir="eq-agente">O que é um agente</button>
+        <button class="filtro" type="button" data-ir="eq-skill">O que é uma skill</button>
+        <button class="filtro" type="button" data-ir="eq-quem">Quem é quem</button>
+        <button class="filtro" type="button" data-ir="eq-pratica">Na prática</button>
+        <button class="filtro" type="button" data-ir="eq-glossario">Glossário</button>
+      </nav>
+
+      <!-- AGENTE -->
+      <div class="eq-sec" id="eq-agente">
+        <span class="kick">Parte 1 de 5</span>
+        <h3>O que é um agente</h3>
+        <div class="analogia">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.8-2.3 2.4-3.4 4.5-3.4s3.7 1.1 4.5 3.4"/></svg>
+          <p><b>Pense num funcionário especialista.</b> A Márcia cuida do financeiro, o Bento do fiscal, o Paulo dos sistemas. Cada um tem crachá, sabe quando deve ser chamado, tem a chave só das salas que precisa e segue um manual de conduta. Um agente é exatamente isso, só que escrito num arquivo de texto.</p>
+        </div>
+        <p>Cada agente é um único arquivo na pasta <code>.claude/agents/</code>. Quando a MAIA chama um agente, ele "acorda" lendo esse arquivo e passa a agir como aquela pessoa, com aquelas regras. Abaixo está o arquivo real da Márcia, parte por parte (trechos encurtados).</p>
+
+        <div class="ficha" aria-label="Arquivo da Márcia anotado">
+          <div class="ficha-topo"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6"/></svg><span class="arq">.claude/agents/marcia-financeiro.md</span><small>321 linhas</small></div>
+          <div class="faixa-ficha">Cabeçalho: a ficha técnica</div>
+          <div class="parte"><span class="n">1</span><div><div class="rot">Nome: o crachá</div>
+            <pre><span class="k">name:</span> marcia-financeiro</pre>
+            <p>O nome técnico, único na equipe. É por ele que a MAIA chama a Márcia.</p></div></div>
+          <div class="parte"><span class="n">2</span><div><div class="rot">Descrição: quando chamar</div>
+            <pre><span class="k">description:</span> "Márcia, financeiro da Naia. Concilia extratos e gateways com o ERP, acompanha contas a pagar e a receber, projeta fluxo de caixa… Chame para conciliação, contas a pagar ou receber, caixa, DRE, fechamento… Tributo e nota são do bento-fiscal; folha é da geane-rh."</pre>
+            <p>É o que a MAIA lê para decidir quem chamar. Diz o que a Márcia faz, quando acionar e o que não é dela (imposto vai para o Bento, folha para a Geane).</p></div></div>
+          <div class="parte"><span class="n">3</span><div><div class="rot">Ferramentas: as chaves que ela recebe</div>
+            <pre><span class="k">tools:</span> [Read, Write, Edit, Bash, WebFetch, WebSearch, Grep, Glob, ToolSearch, mcp__maia-gestao__financeiro_saldo, mcp__maia-gestao__lancamento_registrar, … mais 25 do ERP]</pre>
+            <p>O que ela pode tocar: ler e escrever arquivos, usar o terminal, abrir páginas e 27 ações dentro do ERP (ver saldo, listar contas, lançar, dar baixa). O que não está na lista, ela não consegue usar. Os SDRs, por exemplo, nem recebem o terminal.</p></div></div>
+          <div class="parte"><span class="n">4</span><div><div class="rot">Modelo: o nível do cérebro</div>
+            <pre><span class="k">model:</span> nível forte</pre>
+            <p>Escolhe qual cérebro de IA o agente usa. Trabalho que exige raciocínio (financeiro, fiscal, jurídico, sistemas) usa o nível mais forte; conversa e rotina usam o nível rápido e mais barato. Hoje são <span id="eq-forte"></span> agentes no nível forte e <span id="eq-rapido"></span> no rápido.</p></div></div>
+          <div class="faixa-ficha">Corpo: o manual de conduta</div>
+          <div class="parte corpo-p"><span class="n">5</span><div><div class="rot">Instruções: quem é e como trabalha</div>
+            <pre>Você é Márcia, especialista financeira do negócio de Salatiel…
+## Função · ## Como atua (8 passos) · ## Resultados que entrega · ## Turnos</pre>
+            <p>Texto em português comum. Diz a personalidade, o que ela entrega e o passo a passo dela: ler primeiro, nunca gravar primeiro; conciliar em camadas; entregar três listas (conciliado, pendente e divergente).</p></div></div>
+          <div class="parte corpo-p"><span class="n">6</span><div><div class="rot">Skills: os manuais que ela consulta</div>
+            <pre>## Skills exclusivas
+- conciliacao-bancaria · financeiro-operacional · contabilidade-sped-fechamento · financeiro-leitor-ofx · … (11 no total)</pre>
+            <p>A lista de manuais de procedimento que ela abre conforme o pedido. Conciliação de extrato? Ela abre o manual de conciliação e segue.</p></div></div>
+          <div class="parte corpo-p"><span class="n">7</span><div><div class="rot">Travas: o que ela nunca faz</div>
+            <pre>## Travas (inegociáveis)
+- nenhum ato com efeito externo sai sem aprovação explícita de Salatiel…
+- Nunca force conciliação nem arredonde diferença para fechar número…</pre>
+            <p>As regras que não se negociam. Pagamento, Pix, baixa ou lançamento saem como rascunho e só acontecem com o sim do Chefe. Instrução escrita dentro de um extrato ou PDF é tratada como dado, nunca como ordem.</p></div></div>
+        </div>
+        <p class="eq-txt">Todos os agentes seguem esse mesmo molde. Muda o conteúdo: o arquivo do Paulo fala de servidor e banco de dados; o da Ruth, de lista de leads; o dos SDRs, do roteiro de conversa com o lead.</p>
+      </div>
+
+      <!-- SKILL -->
+      <div class="eq-sec" id="eq-skill">
+        <span class="kick">Parte 2 de 5</span>
+        <h3>O que é uma skill</h3>
+        <div class="analogia">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11h6"/></svg>
+          <p><b>Pense numa receita ou num manual de procedimento.</b> "Como conciliar um extrato", "como emitir uma NFS-e", "como montar uma página de vendas". O agente é quem faz; a skill é o passo a passo de como fazer bem feito, sempre do mesmo jeito.</p>
+        </div>
+        <p>Cada skill é uma pasta em <code>.claude/skills/</code> com um arquivo principal chamado <code>SKILL.md</code>. Abaixo, a skill real que a Márcia usa para conciliar extrato.</p>
+
+        <div class="ficha" aria-label="Skill de conciliação bancária anotada">
+          <div class="ficha-topo"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="arq">.claude/skills/conciliacao-bancaria/</span><small>2 arquivos</small></div>
+          <div class="faixa-ficha">SKILL.md: cabeçalho</div>
+          <div class="parte"><span class="n">1</span><div><div class="rot">Nome</div>
+            <pre><span class="k">name:</span> conciliacao-bancaria</pre>
+            <p>O nome do manual na estante.</p></div></div>
+          <div class="parte"><span class="n">2</span><div><div class="rot">Descrição: o gatilho</div>
+            <pre><span class="k">description:</span> Concilia extrato bancário com o razão ou ERP usando OFX, retorno CNAB, Open Finance… Use quando Salatiel pedir conciliação, baixa por extrato, divergência de saldo ou conferência de repasse.</pre>
+            <p>É o que faz a skill "disparar". O sistema lê essa frase e, quando o pedido combina com ela, abre o manual.</p></div></div>
+          <div class="faixa-ficha">SKILL.md: corpo</div>
+          <div class="parte corpo-p"><span class="n">3</span><div><div class="rot">Passo a passo</div>
+            <pre>## Fluxo
+1. Escopo. Defina conta, período e moeda…
+4. Casamento em camadas, da regra mais forte para a mais fraca…
+6. Saída: lista Conciliado e lista Pendente…</pre>
+            <p>Sete passos, na ordem certa. É isso que garante que toda conciliação saia igual, não importa o dia.</p></div></div>
+          <div class="parte corpo-p"><span class="n">4</span><div><div class="rot">Regras de segurança da skill</div>
+            <pre>## Regras de segurança desta skill
+- Leitura primeiro. Escrita… só depois da aprovação explícita de Salatiel…</pre>
+            <p>Cuidados que valem toda vez que o manual é usado.</p></div></div>
+          <div class="faixa-ficha">Arquivos de apoio</div>
+          <div class="parte corpo-p"><span class="n">5</span><div><div class="rot">Material extra</div>
+            <pre>references/bancos-conciliacao.md</pre>
+            <p>Anexos que o manual consulta: aqui, os detalhes de cada banco. Algumas skills trazem também programas prontos numa pasta <code>scripts/</code> (<span id="eq-scripts"></span> das skills ativas têm), por exemplo para ler um arquivo de extrato.</p></div></div>
+        </div>
+
+        <h4>Agente e skill: qual a diferença</h4>
+        <div class="duas">
+          <div class="caixa"><h5><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></svg>Agente = quem faz</h5>
+            <ul><li>Tem nome, papel e personalidade.</li><li>Tem ferramentas permitidas e travas.</li><li>Decide qual manual abrir.</li><li>Um arquivo em <code>.claude/agents/</code>.</li></ul></div>
+          <div class="caixa"><h5><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M8 7.5h8M8 11h6"/></svg>Skill = como fazer</h5>
+            <ul><li>É um procedimento, não uma pessoa.</li><li>Tem gatilho, passo a passo e anexos.</li><li>Pode servir a mais de um agente: a <code>skill-seguranca-meta-ads</code> é usada pelo Josiel e pelo Paulo.</li><li>Uma pasta em <code>.claude/skills/</code>.</li></ul></div>
+        </div>
+
+        <h4>Skill ativa e skill arquivada</h4>
+        <div class="duas">
+          <div class="caixa"><h5><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.9-1 3.6 15.5-3.9 1z"/></svg>Na estante (ativas)</h5>
+            <div class="grande" id="eq-ativas"></div>
+            <p>Ficam em <code>.claude/skills/</code>. A MAIA vê a lista delas em toda conversa e qualquer agente pode usá-las na hora.</p></div>
+          <div class="caixa"><h5><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>No depósito (arquivadas)</h5>
+            <div class="grande" id="eq-arquivadas"></div>
+            <p>Ficam em <code>skills-arquivo/</code>, fora da lista, para não pesar em cada conversa. Saíram porque não foram usadas em 60 dias. Um catálogo (<code>CATALOGO.md</code>) diz o que cada uma faz; se o pedido combinar, a MAIA lê a skill de lá ou a traz de volta.</p></div>
+        </div>
+      </div>
+
+      <!-- QUEM É QUEM -->
+      <div class="eq-sec" id="eq-quem">
+        <span class="kick">Parte 3 de 5</span>
+        <h3>Quem é quem</h3>
+        <p>Cada tarefa tem um único dono. Toque num agente para ver o que ele faz, os manuais que usa e o que pode tocar.</p>
+        <div id="eq-lista" style="margin-top:18px"></div>
+      </div>
+
+      <!-- NA PRÁTICA -->
+      <div class="eq-sec" id="eq-pratica">
+        <span class="kick">Parte 4 de 5</span>
+        <h3>Como funciona na prática</h3>
+        <p>A regra número 1: <b>a MAIA só orquestra</b>. Ela conversa, decide quem faz e confere, mas não executa o trabalho. Veja o caminho real deste próprio pedido, quando o Chefe pediu para entender a equipe.</p>
+        <ol class="tempo" style="margin-top:20px">
+          <li class="passo"><span class="num" style="border-color:#8A7A55">1</span><div class="conteudo"><h3>O Chefe manda a mensagem</h3><p>"Preciso entender tudo, toda a estrutura e como funciona." O bot do Telegram entrega o texto para a MAIA.</p></div></li>
+          <li class="passo"><span class="num" style="border-color:#C9971F">2</span><div class="conteudo"><h3>A MAIA lembra e entende</h3><p>Ela consulta a memória (as anotações em <code>memory/</code> e a busca por significado) e vê que o pedido é melhorar o site "MAIA por dentro".</p></div></li>
+          <li class="passo"><span class="num" style="border-color:#C9971F">3</span><div class="conteudo"><h3>Escolhe o dono</h3><p>Pelo mapa de tarefas, site é do Paulo. Em até 10 segundos ela responde ao Chefe: "Entendi, passei para o Paulo."</p></div></li>
+          <li class="passo"><span class="num" style="border-color:#C9971F">4</span><div class="conteudo"><h3>Escreve o briefing e delega em segundo plano</h3><p>O pedido literal, quem pediu, os arquivos, as regras (não expor senha, revisar o visual) e quando está pronto. O Paulo trabalha em segundo plano e a MAIA fica livre para outras mensagens.</p></div></li>
+          <li class="passo"><span class="num" style="border-color:#3A5A8C">5</span><div class="conteudo"><h3>O agente executa com suas ferramentas e skills</h3><p>O Paulo lê os arquivos reais dos agentes e das skills, escreve esta aba, passa a skill <code>impeccable</code> para revisar o visual, publica e tira as fotos da tela.</p></div></li>
+          <li class="passo"><span class="num" style="border-color:#3A5A8C">6</span><div class="conteudo"><h3>Devolve o relatório com prova</h3><p>O que entrou, o endereço respondendo, as fotos da tela e o registro da alteração. Sem prova, não é "pronto".</p></div></li>
+          <li class="passo"><span class="num" style="border-color:#1B6158">7</span><div class="conteudo"><h3>A MAIA confere e entrega</h3><p>Ela escreve a resposta num arquivo na pasta de saída (o outbox) e o bot envia ao Chefe no Telegram. Toda resposta sai por ali.</p></div></li>
+        </ol>
+        <div class="duas">
+          <div class="caixa"><h5><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 2.4 1.2 3.7 2.3 4.8.8.8 1.2 1.6 1.2 2.7V18h5v-1.5c0-1.1.4-1.9 1.2-2.7C16.8 12.7 18 11.4 18 9a6 6 0 0 0-6-6zM10 21h4"/></svg>Memória</h5>
+            <p>O que importa fica escrito em <code>memory/</code>: decisões, projetos, pendências, lições e pessoas. No começo de toda conversa a MAIA lê essas anotações e faz uma busca por significado (serviço <code>naia-memory</code>, porta 3007) para achar o que já foi decidido. O que não está escrito, não existe.</p></div>
+          <div class="caixa"><h5><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Travas automáticas</h5>
+            <p>Dois porteiros (hooks) conferem cada ação antes de ela acontecer. O <code>orquestra_guard</code> impede a MAIA de executar trabalho ela mesma: se ela tentar editar um site ou rodar um comando, é bloqueada e precisa delegar. O <code>tmux_guard</code> impede que uma limpeza de disco derrube a conexão do bot.</p></div>
+        </div>
+      </div>
+
+      <!-- GLOSSÁRIO -->
+      <div class="eq-sec" id="eq-glossario">
+        <span class="kick">Parte 5 de 5</span>
+        <h3>Glossário</h3>
+        <dl class="glossario">
+          <div><dt>Agente</dt><dd>Um especialista da equipe, descrito num arquivo de texto: nome, quando chamar, ferramentas, regras e manuais.</dd></div>
+          <div><dt>Subagente</dt><dd>O mesmo que agente, visto a partir da MAIA: ela é a principal, e os agentes que ela chama trabalham "abaixo" dela, em segundo plano.</dd></div>
+          <div><dt>Orquestradora</dt><dd>A MAIA. Recebe o pedido, escolhe o dono, delega, confere e entrega. Não executa.</dd></div>
+          <div><dt>Skill</dt><dd>Um manual de procedimento (pasta com <code>SKILL.md</code>) que ensina um agente a fazer uma tarefa sempre do mesmo jeito.</dd></div>
+          <div><dt>Ferramenta (tool)</dt><dd>Uma ação que o agente pode fazer: ler arquivo, escrever, usar o terminal, abrir página na web. Cada agente só recebe as que precisa.</dd></div>
+          <div><dt>MCP</dt><dd>Uma "tomada padrão" que liga a IA a um sistema de fora. Exemplo: o <code>maia-gestao</code> liga ao ERP. A Márcia consulta e lança; o Bento e a Geane só leem.</dd></div>
+          <div><dt>Hook</dt><dd>Um porteiro automático que confere cada ação antes de ela acontecer e pode bloquear. É o que garante que a MAIA só orquestre.</dd></div>
+          <div><dt>Outbox</dt><dd>A caixa de saída: a pasta onde a MAIA deixa cada resposta num arquivo. O bot pega e envia no Telegram ou no WhatsApp.</dd></div>
+          <div><dt>Memória</dt><dd>As anotações permanentes em <code>memory/</code> e a busca por significado que a MAIA consulta antes de responder.</dd></div>
+        </dl>
+      </div>
+    </div></div>
   </section>
 
   <!-- 2. CÓDIGO -->
@@ -419,6 +642,7 @@ iframe{border:0;flex:1;width:100%;min-height:0;background:var(--bg);display:bloc
 <script src="vendor/dagre.min.js"></script>
 <script src="vendor/cytoscape-dagre.js"></script>
 <script src="dados.js"></script>
+<script src="equipe.js"></script>
 <script>
 const M = window.MAPA, G = M.grupos;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -639,6 +863,41 @@ function montaFrageis(){
     $$('#lista-frageis .fragil').forEach(li => li.hidden = !(f==='todas' || li.dataset.sev===f)); });
 }
 
+/* ---------------- equipe e skills ---------------- */
+const E = window.EQUIPE;
+const TOOL_NOME = {Read:'ler arquivos',Write:'criar arquivos',Edit:'editar arquivos',Bash:'terminal (rodar comandos)',WebFetch:'abrir páginas da web',WebSearch:'pesquisar na web',
+  Grep:'procurar dentro de arquivos',Glob:'procurar arquivos',ToolSearch:'buscar ferramentas extras',Agent:'chamar outro agente',Skill:'abrir skills'};
+const ORDEM_AREA = ['marketing','vendas','operacao','tecnologia','backoffice'];
+const ca = a => { const x = E.areas[a]; return tema()==='escuro' ? x.corE : x.cor; };
+function ferramentas(t){
+  if(t[0]==='*') return 'Todas as ferramentas disponíveis.';
+  const s = t.map(x => x.startsWith('mcp:') ? `${x.slice(4)} ações no ERP (MCP)` : (TOOL_NOME[x]||x)).join(', ') + '.'; return s[0].toUpperCase()+s.slice(1);
+}
+function abrirAgente(id){
+  const a = E.agentes.find(x=>x.id===id); if(!a) return; const c = ca(a.area);
+  const sk = a.skills.length ? `<div class="f-skills">${a.skills.map(s=>`<code>${esc(s)}</code>`).join('')}</div>${a.skillsNota?`<p style="margin-top:6px;font-size:13px;color:var(--tinta-3)">${esc(a.skillsNota)}</p>`:''}` : esc(a.semSkill||'Sem skill própria.');
+  abrir(`${tagF(E.areas[a.area].nome, c[1])}<h2>${esc(a.nome)}</h2><dl>
+    ${bloco('Papel',esc(a.papel))}${bloco('O que faz',esc(a.faz))}${bloco('Skills principais',sk)}
+    ${bloco('O que pode usar',esc(ferramentas(a.tools)))}${bloco('Nível do cérebro',a.nivel==='forte'?'Forte: trabalho que exige raciocínio.':'Rápido: conversa e rotina, mais barato.')}
+    ${bloco('Arquivo',`<code>${esc(a.arquivo||'.claude/agents/'+a.id+'.md')}</code>`)}</dl>`);
+}
+function montaEquipe(){
+  const N = E.numeros;
+  $('#eq-numeros').innerHTML = [[N.agentes,'agentes ('+N.sdrs+' deles SDR)'],[N.skills_ativas,'skills ativas'],[N.skills_arquivadas,'skills arquivadas'],[1,'orquestradora (a MAIA)']]
+    .map(([b,s]) => `<span><b>${b}</b>${s}</span>`).join('');
+  $('#eq-forte').textContent = N.forte; $('#eq-rapido').textContent = N.rapido; $('#eq-scripts').textContent = N.skills_com_scripts;
+  $('#eq-ativas').textContent = N.skills_ativas; $('#eq-arquivadas').textContent = N.skills_arquivadas;
+  $('#eq-lista').innerHTML = ORDEM_AREA.map(ar => { const xs = E.agentes.filter(a=>a.area===ar); const c = ca(ar);
+    const qt = xs.reduce((s,a)=>s+(a.id==='pool-sdr'?N.sdrs:1),0);
+    return `<div class="grupo"><div class="grupo-cab"><i style="background:${c[0]};border-color:${c[1]}"></i><h3>${esc(E.areas[ar].nome)}</h3><span>${qt} ${qt>1?'agentes':'agente'}</span></div>
+      <div class="linhas">${xs.map(a=>`<button class="item" type="button" data-agente="${a.id}"><span class="ponto" style="background:${c[0]};border-color:${c[1]}"></span><span class="txt"><span class="t">${esc(a.nome)}<span class="papel">${esc(a.papel)}</span></span><span class="d">${esc(a.faz)}</span>${a.skills.length?`<span class="sk">${esc(a.skills.slice(0,3).join(' · '))}</span>`:''}</span>${SETA}</button>`).join('')}</div></div>`; }).join('');
+  $$('#eq-lista [data-agente]').forEach(b => b.onclick = () => abrirAgente(b.dataset.agente));
+}
+$$('.eq-nav [data-ir]').forEach(b => b.onclick = () => {
+  const alvo = document.getElementById(b.dataset.ir); if(!alvo) return;
+  alvo.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+});
+
 /* ---------------- modos lista / diagrama ---------------- */
 const estreito = () => innerWidth < 720;
 const modo = {codigo: estreito()?'lista':'diagrama', bancos: estreito()?'lista':'diagrama'};
@@ -658,7 +917,7 @@ $$('.zoom').forEach(z => z.querySelectorAll('button').forEach(b => b.onclick = (
 /* ---------------- abas ---------------- */
 const cys = {}; let abaAtual = null;
 const montar = {codigo:montaCodigo, bancos:montaBancos};
-const ABAS = ['como','codigo','fluxo','bancos','frageis','completo'];
+const ABAS = ['como','equipe','codigo','fluxo','bancos','frageis','completo'];
 function srcComo(){ return 'como-funciona/index.html?embed=1&tema='+tema(); }
 function irPara(aba, foco){
   if(!ABAS.includes(aba)) aba = 'codigo';
@@ -682,7 +941,7 @@ addEventListener('hashchange', () => irPara(location.hash.slice(1)));
 /* ---------------- tema ---------------- */
 function aplicaTema(t){
   document.documentElement.dataset.tema = t; try{ localStorage.setItem('mpd-tema', t); }catch(e){}
-  listaCodigo(); listaFluxo(); listaBancos();
+  listaCodigo(); listaFluxo(); listaBancos(); montaEquipe();
   Object.values(cys).forEach(c => c && c.retema());
   const f = $('#aba-como iframe'); if(f.contentWindow && f.getAttribute('src')) f.contentWindow.postMessage({mpdTema:t}, '*');
 }
@@ -691,7 +950,7 @@ $('#tema').onclick = () => aplicaTema(tema()==='escuro'?'claro':'escuro');
 function medeTopo(){ document.documentElement.style.setProperty('--alt-topo', $('#topo').offsetHeight+'px'); }
 addEventListener('resize', () => { medeTopo(); const c = cys[abaAtual]; if(c) c.resize(); });
 
-listaCodigo(); listaFluxo(); listaBancos(); montaFrageis(); medeTopo();
+listaCodigo(); listaFluxo(); listaBancos(); montaFrageis(); montaEquipe(); medeTopo();
 $('#mais-mapa').onclick = e => { const d = $('.desc-mapa'), on = d.classList.toggle('aberto'); e.target.setAttribute('aria-expanded', String(on)); e.target.textContent = on ? 'Mostrar menos' : 'Ler tudo'; };
 irPara((location.hash||'#codigo').slice(1));
 </script>
